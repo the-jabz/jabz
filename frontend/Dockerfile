@@ -8,7 +8,7 @@ FROM node:current-alpine
 COPY package*.json ./
 
 # run npm to make app work
-RUN npm install
+RUN npm install -g npm@latest
 
 # copys project code
 COPY / .
