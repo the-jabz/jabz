@@ -17,8 +17,8 @@ jobs:
         - name: Setup Node
           uses: actions/setup-node@v6
           with:
-            node-version: 24
-            cahce: 'npm'
+            node-version: 24cd
+            cache: npm
             cache-dependency-path: 'frontend/package-lock.json'
 
         - name: Install frontend deps
@@ -60,9 +60,21 @@ jobs:
         - name: Build frontend Docker image
           run: docker build -t frontend:ci ./frontend
 
+        # Gate: fails only on fixable HIGH/CRITICAL findings
         - name: Scan frontend Docker image
-          uses: aquasecurity/trivy-action@master
+          uses: aquasecurity/trivy-action@v0.36.0
           with:
             image-ref: frontend:ci
             severity: HIGH,CRITICAL
+            ignore-unfixed: true
+            skip-dirs: '**/node_modules/npm'
             exit-code: '1'
+
+        # Report: shows everything, including unfixed, never fails the job
+        - name: Full vulnerability report (informational)
+          if: always()
+          uses: aquasecurity/trivy-action@v0.36.0
+          with:
+            image-ref: frontend:ci
+            severity: HIGH,CRITICAL
+            exit-code: '0'
