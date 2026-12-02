@@ -10,11 +10,11 @@ services:
       - /app/node_modules
     working_dir: /app
     environment:
-      - CHOKIDAR_USEPOLLING=true
-    command: npm run dev
+      CHOKIDAR_USEPOLLING: "true"
+    command: npm run dev -- --host 0.0.0.0
 
   backend:
-    image: rust:1.75
+    image: rust:latest
     working_dir: /app
     volumes:
       - ./backend:/app
