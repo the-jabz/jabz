@@ -1,18 +1,17 @@
-# light weight base image for node can be changed later if needed
-FROM node:current-alpine
+FROM node:26-trixie-slim
 
-# Set directory to the root of the app
- WORKDIR /app 
+RUN apt-get update \
+ && apt-get upgrade -y \
+ && rm -rf /var/lib/apt/lists/*
 
-# copied everything in package.json after dependiencies were first locally installed
-COPY package*.json ./
+WORKDIR /app
 
-# run npm to make app work
-RUN npm install -g npm@latest
+COPY package.json package-lock.json ./
 
-# copys project code
-COPY / .
+RUN npm install --include=optional
 
-# port to view the webpage
+COPY . .
+
 EXPOSE 5173
-CMD ["npm", "run", "dev", "--", "--host"]
+
+CMD ["npm", "run", "dev", "--", "--host", "0.0.0.0"]
