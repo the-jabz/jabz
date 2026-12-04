@@ -1,25 +1,23 @@
-import { useEffect, useState } from "react";
+import React from "react";
+//import About from "./components/About";
+//import Footer from "./components/Footer";
+import Navbar from "./components/Navbar";
+//import Platform from "./components/Platform";
+//import Support from "./components/Support";
+//import Hero from "./components/Hero";
+//import Pricing from "./components/Pricing";
 
+/* main app entry */
 export default function App() {
-  const [message, setMessage] = useState<string>("loading...");
-
-  useEffect(() => {
-    fetch("/api/hello")
-      .then((res) => {
-        if (!res.ok) throw new Error("Failed to fetch");
-        return res.text();
-      })
-      .then((data) => setMessage(data))
-      .catch((err) => setMessage("Error: " + err.message));
-  }, []);
-
   return (
-    <div className="p-10 text-xl">
-      <h1>Frontend is running</h1>
-
-      <p className="mt-4 text-green-500">
-        Backend says: {message}
-      </p>
-    </div>
+    <main className="min-h-screen bg-[#0a2342]">
+      <Navbar />
+      {/*<Hero />
+      <About />
+      <Support />
+      <Platform />
+      <Pricing />
+      <Footer /> */}
+    </main>
   );
 }
