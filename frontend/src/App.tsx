@@ -4,7 +4,7 @@ import React from "react";
 import Navbar from "./components/Navbar";
 //import Platform from "./components/Platform";
 //import Support from "./components/Support";
-//import Hero from "./components/Hero";
+import Hero from "./components/Hero";
 //import Pricing from "./components/Pricing";
 
 /* main app entry */
@@ -12,8 +12,8 @@ export default function App() {
   return (
     <main className="min-h-screen bg-[#0a2342]">
       <Navbar />
-      {/*<Hero />
-      <About />
+      <Hero />
+      {/*<About />
       <Support />
       <Platform />
       <Pricing />
